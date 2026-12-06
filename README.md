@@ -95,4 +95,3 @@ Exemple de création :
 - Le endpoint `/health` retourne `{"status":"ok"}`.
 - Le démarrage crée les tables via `Base.metadata.create_all`. Pour un vrai produit, prévoir Alembic et des migrations.
 - Aucun Dockerfile ni fichier Docker Compose n'est fourni volontairement : ils font partie de l'exercice DevOps.
-saluuuut
