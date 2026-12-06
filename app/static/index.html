@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow — Gestion des tâches</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✓</span><span>TaskFlow</span></div>
+      <span class="api-status"><i></i> API connectée</span>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">ESPACE DE TRAVAIL</p>
+        <h1>Gardez le cap sur<br><span>ce qui compte.</span></h1>
+        <p class="subheading">Organisez vos tâches et faites avancer vos projets, une étape à la fois.</p>
+      </div>
+      <div class="date-card"><span>VOTRE ESPACE</span><strong>Task board</strong><small>Simple. Clair. Efficace.</small></div>
+    </section>
+
+    <section class="stats" aria-label="Statistiques">
+      <article><span>Total des tâches</span><strong id="total-count">0</strong></article>
+      <article><span>À faire</span><strong id="todo-count">0</strong></article>
+      <article><span>En cours</span><strong id="progress-count">0</strong></article>
+      <article><span>Terminées</span><strong id="done-count">0</strong></article>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div><p class="eyebrow">VOTRE ORGANISATION</p><h2>Mes tâches</h2></div>
+        <select id="filter" aria-label="Filtrer les tâches">
+          <option value="">Toutes les tâches</option>
+          <option value="todo">À faire</option>
+          <option value="in_progress">En cours</option>
+          <option value="done">Terminées</option>
+        </select>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <div class="form-title"><span class="plus">＋</span><strong>Ajouter une tâche</strong></div>
+        <label for="title">Titre</label>
+        <input id="title" name="title" maxlength="120" placeholder="Ex. Préparer la mise en production" required>
+        <label for="description">Description <small>(facultatif)</small></label>
+        <textarea id="description" name="description" rows="2" placeholder="Quelques détails utiles..."></textarea>
+        <button type="submit">Ajouter la tâche <span>→</span></button>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
+
+      <div id="task-list" class="task-list" aria-live="polite">
+        <p class="empty">Chargement des tâches...</p>
+      </div>
+    </section>
+    <footer>TaskFlow <span>•</span> Projet de démonstration pour exercice DevOps</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
