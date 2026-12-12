@@ -3,7 +3,7 @@ name: test name
 on:
   push:
     branches:
-      - main
+      - develop
 
 jobs:
   test:
