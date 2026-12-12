@@ -1,0 +1,13 @@
+name: test name
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: affichage de date
+        run: date
