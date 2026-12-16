@@ -1,13 +1,21 @@
-name: test
+name: test os
 
-on:
+"on":
   workflow_dispatch:
-    branches:
-      - main
-      - development
+
 jobs:
   test:
-    runs-on: ubuntu-latest
-    steps: 
-      - name: affichage de hello
-        run: echo "helloooooo"
+    runs-on: {{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - name: affichage de nom de l'os
+        run: |
+          echo "Nom de l'os:" python -c "import platform; print(platform.platform())"
+      - name: python version
+        run: |
+          echo "Version de python:" python --version
+      - name: git version
+        run: |
+          echo "Version de git:" git --version
