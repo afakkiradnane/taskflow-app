@@ -5,17 +5,20 @@ name: test os
 
 jobs:
   test:
-    runs-on: {{ matrix.os }}
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - name: affichage de nom de l'os
         run: |
-          echo "Nom de l'os:" python -c "import platform; print(platform.platform())"
+          echo "Nom de l'os:"
+          python -c "import platform; print(platform.platform())"
       - name: python version
         run: |
-          echo "Version de python:" python --version
+          echo "Version de python:" 
+          python --version
       - name: git version
         run: |
-          echo "Version de git:" git --version
+          echo "Version de git:" 
+          git --version
