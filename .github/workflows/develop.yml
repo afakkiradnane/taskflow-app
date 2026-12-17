@@ -2,7 +2,7 @@ name: test commandes develop
 
 "on":
   push:
-    branches: [main]
+    branches: [develop]
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -11,4 +11,4 @@ jobs:
         run: |
           uname -a
           git --version
-          git images
+          python --version
